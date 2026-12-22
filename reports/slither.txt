@@ -1,0 +1,26 @@
+
+Detector: arbitrary-send-eth
+Fund._send(uint256) (contracts/Fund.sol#115-118) sends eth to arbitrary user
+	Dangerous calls:
+	- (ok,None) = address(msg.sender).call{value: amount}() (contracts/Fund.sol#116)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+
+Detector: timestamp
+Fund.create(uint128,uint64) (contracts/Fund.sol#60-67) uses timestamp for comparisons
+	Dangerous comparisons:
+	- deadline <= block.timestamp (contracts/Fund.sol#63)
+Fund.phase(uint256) (contracts/Fund.sol#79-85) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < c.deadline (contracts/Fund.sol#82)
+Fund.claimFor(uint256,address,uint256,bytes) (contracts/Fund.sol#130-137) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > until (contracts/Fund.sol#131)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: low-level-calls
+Low level call in Fund._send(uint256) (contracts/Fund.sol#115-118):
+	- (ok,None) = address(msg.sender).call{value: amount}() (contracts/Fund.sol#116)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+. analyzed (30 contracts with 102 detectors), 5 result(s) found
+Problem executing hardhat: npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+

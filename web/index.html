@@ -1,0 +1,57 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Спільна ціль · ПЗ №2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5fa;font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#152a46}
+header{background:#122545;color:white}main,header>div{width:94%;max-width:1160px;margin:auto}
+header>div,.row,nav{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between}
+header>div{padding:14px 0}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-.6px}h2{font-size:18px}small,.muted,label{font-size:13px;color:#536883}header small{color:#bbd1ef}
+main{padding:18px 0 50px}.grid,.duo,.stats{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:15px}
+.duo{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+section,.guide{background:white;padding:18px;border:1px solid #dce3ed;border-radius:15px;min-width:0;margin-bottom:14px}
+.guide{background:#e4edff;color:#204c9f;border-color:#cdddfc;padding:12px 17px}
+button,select,input{border:1px solid #c9d6e6;border-radius:9px;padding:10px 12px;font:inherit;background:white;color:#142b4b;max-width:100%;min-width:0}
+button{font-size:14px;font-weight:600;cursor:pointer;margin:4px 4px 4px 0}button:hover{border-color:#316de1}button:disabled{opacity:.47;cursor:default}
+.blue{background:#275ad7;color:white;border-color:#275ad7}.green{background:#08775f;color:white;border-color:#08775f}
+input,select{width:100%;margin:4px 0}label{display:block;margin:10px 0 3px;font-weight:600}
+.wide{width:100%;margin-top:10px}.line{padding:10px 0;border-bottom:1px solid #e3e9f0}.line:last-child{border:0}
+.stats div,.soft{background:#f0f4fa;padding:12px;border-radius:10px;overflow-wrap:anywhere;min-width:0}
+.stats div:nth-child(2){background:#e4f6ee}.stats div:last-child{background:#fff3d9}.stats b{display:block;font-size:20px}
+.tag{font-weight:600;font-size:13px;border-radius:8px;padding:5px 9px;background:#e1f6ed;color:#056e51}
+#status{overflow-wrap:anywhere;padding:10px 14px;border-radius:10px;margin-bottom:12px;background:#dcf6ec;color:#05684e}
+#status.error{background:#ffe7e8;color:#982734}#status.pending{background:#fff1c9;color:#795009}
+#progress{height:11px;background:#e3eafa;border-radius:9px;overflow:hidden;margin:9px 0}
+#bar{background:#087e64;height:100%;transition:width .3s}
+code{font-size:12px;overflow-wrap:anywhere}summary{cursor:pointer;color:#254f92;font-weight:600}details{margin-top:10px}
+#events{max-height:350px;overflow:auto}.mt{margin-top:12px}
+#account{max-width:310px}#who{font-size:14px}a{color:#264eae}
+[hidden]{display:none!important}@media(max-width:810px){.grid{grid-template-columns:1fr}.stats div{padding:7px}.stats b{font-size:17px}header>div>*{margin:5px 0}.duo{gap:7px}.row>*{max-width:100%}}
+</style>
+<header><div><h1>Спільна ціль　<small>ПЗ №2 · Краудфандинг</small></h1><div><small id="net"></small>　<button id="connect">Підключити MetaMask</button></div></div></header>
+<main>
+<section class="row"><div><b id="who">Підключення…</b><div id="address" class="muted"></div></div><select id="account" aria-label="Акаунт" hidden></select><div id="tokens"></div><button id="refresh">Оновити</button></section>
+<div class="guide" id="guide">Перевіряємо мережу та адреси контрактів…</div>
+<div id="status" role="status" hidden></div>
+<div class="grid"><div>
+<section><div class="row"><h2>Перебіг збору</h2><span id="phase" class="tag"></span></div>
+<div id="switcher" class="row mt"><button id="prev">← Старіший</button><strong id="number"></strong><button id="next">Новіший →</button></div>
+<div id="campaign" hidden>
+<div class="stats"><div><small>Ціль, ETH</small><b id="goal"></b></div><div><small>Зібрано, ETH</small><b id="raised"></b></div><div><small>Мій залишок, ETH</small><b id="credit"></b></div></div>
+<div class="row"><b id="percent"></b><small id="remaining"></small></div><div id="progress"><div id="bar"></div></div>
+<p id="creator" class="muted"></p><p class="muted" id="deadline"></p>
+<div id="contribution"><label>Внесок у тестових ETH<input id="value" type="number" min="0" step="any" value="0.1"></label><button class="blue wide" id="give">Зробити внесок</button></div>
+<button id="jump" class="wide">Демонстрація · перейти за дедлайн</button>
+<div id="settle"><button class="green" id="withdraw">Отримати кошти</button><button class="blue" id="claim">Отримати RWD</button><button class="green" id="refund">Повернути мій внесок</button>
+<p id="result" class="soft mt"></p></div>
+</div><p id="empty" class="soft mt">Зборів ще немає. Створіть перший збір від імені автора.</p>
+</section>
+<section><div class="row"><h2>Історія подій</h2><small id="indexed"></small></div><div id="events"></div></section>
+</div><div>
+<section id="createPanel"><h2>Новий збір</h2><div class="duo"><label>Ціль, ETH<input type="number" id="target" value="0.1" step="any"></label><label>Тривалість, хв<input type="number" id="minutes" value="30" min="1"></label></div><button class="blue wide" id="create">Створити збір</button><div class="muted" id="createNote"></div></section>
+<section><h2>Що змінилося</h2><div id="changes" class="mt muted">Тут з’являться зміни суми, стану збору та винагороди.</div></section>
+<section><h2>Керування</h2><p id="pauseState" class="mt"></p>
+<div id="admin" hidden><button id="pause">Зупинити операції</button>
+<details><summary>Права авторів</summary><label>Адреса гаманця<input id="roleAddress" placeholder="0x…"></label><button id="grant">Надати роль</button><button id="revoke">Відкликати роль</button></details></div>
+<details><summary>Адреси трьох контрактів</summary><div id="contracts"></div></details>
+<details><summary>Як перевірити два результати</summary><p class="mt">Створіть збір на 0,1 ETH. Другим акаунтом внесіть 0,1 ETH. Перейдіть за дедлайн, отримайте RWD та перемкніться на автора для виплати.</p><p class="mt">Створіть ще один збір на 0,2 ETH. Другим акаунтом внесіть 0,05 ETH. Після дедлайну поверніть внесок. Кожна операція потребує газу.</p></details></section>
+</div></div></main>
+<script src="/ethers.js"></script><script src="/app.js"></script></html>

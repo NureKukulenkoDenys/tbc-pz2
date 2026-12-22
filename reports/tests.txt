@@ -1,0 +1,48 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pz2-dapp@1.0.0 test
+> hardhat test
+
+
+
+  Fund
+    ✔ 01 admin and author
+    ✔ 02 only admin grants roles
+    ✔ 03 grant and revoke
+    ✔ 04 token issuer
+    ✔ 05 create event
+    ✔ 06 zero goal
+    ✔ 07 expired deadline
+    ✔ 08 missing campaign
+    ✔ 09 empty page
+    ✔ 10 page cap
+    ✔ 11 bounded slices
+    ✔ 12 no zero contribution
+    ✔ 13 contributions accumulate
+    ✔ 14 last second
+    ✔ 15 exact deadline
+    ✔ 16 one second late
+    ✔ 17 exact goal
+    ✔ 18 below goal
+    ✔ 19 deny outsider
+    ✔ 20 early withdrawal
+    ✔ 21 pay once
+    ✔ 22 no premature refund
+    ✔ 23 refund once
+    ✔ 24 deposits isolated
+    ✔ 25 failed campaign cannot pay creator
+    ✔ 26 no reward before close
+    ✔ 27 mint once
+    ✔ 28 reward after payout
+    ✔ 29 reward for donor only
+    ✔ 30 emergency authority
+    ✔ 31 pause and resume
+    ✔ 32 expired request
+    ✔ 33 relay and replay
+    ✔ 34 wrong signer
+    ✔ 35 overfunding
+    ✔ 36 refusing receiver rolls back credit
+
+
+  36 passing (2s)
+

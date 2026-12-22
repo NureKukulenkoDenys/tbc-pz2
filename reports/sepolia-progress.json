@@ -1,0 +1,15 @@
+{
+  "done": [
+    "0xd2e829ae54fcf3cafc621afd2eb543d61ebea0bcf6c24760da6c57b706cea0e4",
+    "0x5a4e69098fefb914b3c591d4bfdde8e1ec1a585f3b2f99eb947db4f2be67376a",
+    "0x5ba03b298debaffbd9fd815bd81a456e40481960351e8ef127a71dbc137b2a13"
+  ],
+  "addresses": {
+    "Registry": "0xbefF7881498316F111a3f02E94E5e7973af64512",
+    "Reward": "0x93743709Ad8B9138Ba9011eD1D18c9eb7983a2B2",
+    "Fund": "0x065ADD9DfDBa3C4e989dE80c296e1C675D043dE9"
+  },
+  "owner": "0x62479dd317C614fB9e674Ba3ce13e9a90FA5E34a",
+  "from": 12391965,
+  "pending": "0x39528a5f69c795cfb7ce525a70f53ef13724e600d93afd8ce6e5b75dad935e10"
+}
